@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Doktoq Gigiaq</title>
+<meta name="claude:search" content="Doktoq Gigiaq ialah game kaunter temujanji klinik gigi. Pemain balas chat pesakit yang pelbagai kerenah, tanya servis, hari, masa dan cawangan, lalu tempah janji temu yang betul. Warna neon gila-gila, gaya arked.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--pink:#ff2e93;--lime:#b6ff00;--cyan:#00e5ff;--purple:#7b2cff;--yellow:#ffe600;--orange:#ff7a00;--ink:#1a0033;--card:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#fff}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#ff2e93,#7b2cff,#00e5ff,#b6ff00,#ffe600,#ff7a00);background-size:400% 400%;animation:bg 9s ease infinite;min-height:100vh}
+@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.wrap{max-width:560px;margin:0 auto;padding:12px}
+.screen{display:none}.screen.on{display:block}
+.box{background:var(--card);border:4px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:14px}
+.title{text-align:center;padding:22px 14px}
+.title h1{font-size:44px;line-height:1;margin:8px 0;color:var(--pink);text-shadow:3px 3px 0 var(--cyan),6px 6px 0 var(--ink);letter-spacing:1px}
+.title p{margin:6px 0;font-weight:600}
+.logo{width:150px;height:150px;animation:wob 2s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.08)}}
+button{font-family:inherit;font-weight:700;cursor:pointer;border:3px solid var(--ink);border-radius:14px;padding:10px 14px;font-size:15px;color:var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .08s}
+button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.big{background:var(--lime);font-size:22px;padding:14px 30px;margin-top:12px}
+.top{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:10px}
+.top .mini{width:38px;height:38px}
+.pill{background:var(--yellow);border:3px solid var(--ink);border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px}
+.cust{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.av{width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-size:28px}
+.bar{height:16px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;flex:1}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--lime),var(--yellow),var(--pink));transition:width .3s}
+#chat{height:250px;overflow-y:auto;background:#f3e9ff;border:3px solid var(--ink);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:82%;padding:7px 11px;border-radius:14px;border:2px solid var(--ink);font-size:15px;line-height:1.3;animation:pop .2s}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.m.c{background:#fff;align-self:flex-start;border-bottom-left-radius:2px}
+.m.p{background:var(--cyan);align-self:flex-end;border-bottom-right-radius:2px}
+.m.s{background:var(--yellow);align-self:center;font-size:13px;text-align:center}
+.q{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.q button:nth-child(1){background:var(--pink);color:#fff}.q button:nth-child(2){background:var(--orange)}.q button:nth-child(3){background:var(--lime)}.q button:nth-child(4){background:var(--cyan)}
+.q .calm{grid-column:span 2;background:var(--yellow)}
+.book{background:linear-gradient(135deg,#fff7a8,#ffd1ec);border:3px dashed var(--ink);border-radius:16px;padding:10px}
+.book h3{margin:0 0 8px;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+select{font-family:inherit;font-weight:600;font-size:14px;padding:8px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.ok{width:100%;margin-top:10px;background:var(--purple);color:#fff;font-size:18px}
+.over{position:fixed;inset:0;background:rgba(26,0,51,.8);display:none;place-items:center;padding:16px;z-index:9}
+.over.on{display:grid}
+.over .box{max-width:420px;text-align:center}
+.over h2{margin:4px 0;color:var(--purple);font-size:28px}
+.stars{font-size:34px}
+.sm{font-size:13px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="s0" class="screen on"><div class="box title">
+<svg class="logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e93"/><stop offset=".5" stop-color="#ffe600"/><stop offset="1" stop-color="#00e5ff"/></linearGradient></defs><circle cx="100" cy="100" r="94" fill="#7b2cff" stroke="#1a0033" stroke-width="8"/><path d="M52 60c14-14 32-6 48 0 16-6 34-14 48 0 14 16 6 44-2 66-6 18-10 44-24 44-12 0-10-30-22-30s-10 30-22 30c-14 0-18-26-24-44-8-22-16-50-2-66z" fill="url(#g)" stroke="#1a0033" stroke-width="7" stroke-linejoin="round"/><circle cx="82" cy="92" r="9" fill="#fff" stroke="#1a0033" stroke-width="4"/><circle cx="120" cy="92" r="9" fill="#fff" stroke="#1a0033" stroke-width="4"/><circle cx="84" cy="94" r="4" fill="#1a0033"/><circle cx="122" cy="94" r="4" fill="#1a0033"/><path d="M80 116q21 22 42 0" fill="#ff2e93" stroke="#1a0033" stroke-width="5" stroke-linecap="round"/><path d="M158 30l6 14 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" fill="#b6ff00" stroke="#1a0033" stroke-width="3"/></svg>
+<h1>DOKTOQ<br>GIGIAQ</h1>
+<p>Kau receptionist klinik gigi paling huru-hara!</p>
+<p class="sm">Layan chat pesakit. Tanya apa dia nak, hari bila, pukul berapa, cawangan mana. Hati-hati, ada yang tukar fikiran tengah jalan!</p>
+<button class="big" onclick="start()">MULA MAIN!</button>
+</div></div>
+
+<div id="s1" class="screen">
+<div class="top"><svg class="mini" viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="#7b2cff" stroke="#1a0033" stroke-width="10"/><path d="M52 60c14-14 32-6 48 0 16-6 34-14 48 0 14 16 6 44-2 66-6 18-10 44-24 44-12 0-10-30-22-30s-10 30-22 30c-14 0-18-26-24-44-8-22-16-50-2-66z" fill="#ffe600" stroke="#1a0033" stroke-width="9"/></svg><span class="pill" id="no"></span><span class="pill" id="sc"></span></div>
+<div class="box">
+<div class="cust"><div class="av" id="av"></div><div style="flex:1"><b id="nm"></b><div class="bar"><i id="pt"></i></div></div></div>
+<div id="chat"></div>
+<div class="q" id="q"></div>
+<div class="book"><h3>📒 Buku Temujanji</h3><div class="grid">
+<select id="f_service"></select><select id="f_day"></select><select id="f_time"></select><select id="f_branch"></select></div>
+<button class="ok" id="ok" onclick="confirmBook()">✅ CONFIRM TEMUJANJI</button></div>
+</div></div>
+</div>
+
+<div class="over" id="ov"><div class="box"><div class="stars" id="st"></div><h2 id="ot"></h2><p id="om"></p><button class="big" id="nx" onclick="next()">Seterusnya</button></div></div>
+
+<script>
+var OPT={service:["Check-up","Scaling","Tampal gigi","Cabut gigi","Braces","Whitening"],day:["Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu","Ahad"],time:["9:00 pagi","10:00 pagi","2:00 ptg","4:00 ptg","8:00 mlm"],branch:["Cawangan Pantai","Cawangan Bandar","Cawangan Bukit"]};
+var LBL={service:"🦷 Nak buat apa?",day:"📅 Hari bila?",time:"⏰ Pukul berapa?",branch:"📍 Cawangan mana?"};
+var PH={service:"-- Servis --",day:"-- Hari --",time:"-- Masa --",branch:"-- Lokasi --"};
+var C=[
+{n:"Kak Ros",e:"👩‍🦰",col:"#ff2e93",intro:"HELLO!! Gigi akak sakit, bising dah ni! Cepat bagi slot!!!",
+need:{service:"Scaling",day:"Sabtu",time:"10:00 pagi",branch:"Cawangan Pantai"},
+ans:{service:"Akak nak scaling lah! Karang karang kuning gigi ni!",day:"Sabtu! Akak free Sabtu je, jangan banyak tanya!",time:"Pukul 10 pagi. Awal sikit akak nak tidur balik.",branch:"Cawangan Pantai, dekat rumah akak."},
+tw:{f:"day",v:"Ahad",msg:"EH TUNGGU! Sabtu ada kenduri anak sedara. Tukar AHAD!",ans:"Ahad! Dah cakap tadi kan?! Eh, belum ke?"},
+calm:"Akak, relaks ye. Saya tolong settle kan sekarang.",good:"Hah macam ni lah baru betul! Terima kasih dik!",bad:"Apa ni salah semua! Akak nak jumpa manager!"},
+{n:"Abang Mamat",e:"🧔",col:"#00c2ff",intro:"Assalamualaikum... saya nak... eh nak buat apa tadi ek?",
+need:{service:"Tampal gigi",day:"Rabu",time:"2:00 ptg",branch:"Cawangan Bandar"},
+ans:{service:"Oh ye, gigi bolong. Nak tampal.",day:"Rabu rasanya. Atau Selasa? Rabu lah.",time:"Pukul 2 petang.",branch:"Yang dekat bandar tu."},
+tw:{f:"time",v:"4:00 ptg",msg:"Alamak lupa, pukul 2 ada meeting. Pukul 4 petang boleh?",ans:"Pukul 4 petang ye, jangan lupa."},
+calm:"Takpe bang, ambil masa. Saya catatkan.",good:"Alhamdulillah. Insya-Allah saya datang. Kalau tak lupa.",bad:"Eh hari tu bukan macam ni... saya keliru dah."},
+{n:"Aunty Lim",e:"👵",col:"#b6ff00",intro:"Hi dear, gigi aunty ok je tapi takut la. Sakit tak? Berapa lama?",
+need:{service:"Check-up",day:"Jumaat",time:"9:00 pagi",branch:"Cawangan Bukit"},
+ans:{service:"Check-up je lah. Jangan cabut, jangan cabut!",day:"Jumaat boleh, aunty takde mahjong.",time:"Pagi 9 lah, sebelum aunty fikir banyak.",branch:"Cawangan Bukit, parking senang."},
+tw:{f:"branch",v:"Cawangan Pantai",msg:"Aiyo anak aunty nak hantar, dia dekat Pantai. Tukar Cawangan Pantai ye.",ans:"Pantai lah, anak aunty yang bawa."},
+calm:"Jangan risau aunty, check-up je. Tak sakit pun.",good:"Ok lah dear, you baik. Aunty datang. Janji tak cabut!",bad:"Aiyo tak betul ni. Aunty tak jadi datang lah."},
+{n:"Budak Gamer",e:"🎮",col:"#ffe600",intro:"bro",
+need:{service:"Whitening",day:"Khamis",time:"8:00 mlm",branch:"Cawangan Bandar"},
+ans:{service:"whitening. nak gigi glowing",day:"khamis",time:"malam. 8. siang tidur",branch:"bandar"},
+tw:{f:"day",v:"Jumaat",msg:"eh bro ada raid khamis. jumaat la",ans:"jumaat. dah cakap"},
+calm:"Chill bro, saya settle kan.",good:"gg bro. W receptionist.",bad:"L receptionist. uninstall."},
+{n:"Datuk Seri",e:"🕶️",col:"#ff7a00",intro:"Saya nak slot VIP. Saya tak biasa tunggu. Faham?",
+need:{service:"Check-up",day:"Isnin",time:"10:00 pagi",branch:"Cawangan Pantai"},
+ans:{service:"Braces. Tapi doktor kata check-up dulu. Check-up lah.",day:"Isnin. Kosongkan jadual doktor.",time:"Pukul 10 pagi. Tepat.",branch:"Pantai. Yang ada air-cond paling sejuk."},
+tw:{f:"service",v:"Check-up",msg:"Setiausaha saya kata check-up dulu sebelum braces. Check-up!",ans:"Check-up dulu. Berapa kali nak tanya?"},
+calm:"Baik Datuk, saya uruskan segera.",good:"Bagus. Awak ada masa depan di sini.",bad:"Ini tak boleh diterima. Saya bagitahu peguam saya."}
+];
+var i=0,score=0,pat=100,asks=0,twd=false,timer=null,busy=false,cur=null,need=null,ans=null;
+function $(x){return document.getElementById(x)}
+function show(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});$(id).classList.add("on")}
+function start(){i=0;score=0;show("s1");load()}
+function fill(){["service","day","time","branch"].forEach(function(k){var s=$("f_"+k);s.innerHTML='<option value="">'+PH[k]+'</option>'+OPT[k].map(function(o){return"<option>"+o+"</option>"}).join("")})}
+function say(t,c){var d=document.createElement("div");d.className="m "+c;d.textContent=t;$("chat").appendChild(d);$("chat").scrollTop=1e5}
+function load(){cur=C[i];need=Object.assign({},cur.need);ans=Object.assign({},cur.ans);asks=0;twd=false;pat=100;busy=false;
+$("no").textContent="Pesakit "+(i+1)+"/"+C.length;$("sc").textContent="⭐ "+score;$("nm").textContent=cur.n;$("av").textContent=cur.e;$("av").style.background=cur.col;
+$("chat").innerHTML="";fill();$("ok").disabled=false;
+var q=$("q");q.innerHTML="";["service","day","time","branch"].forEach(function(k){var b=document.createElement("button");b.textContent=LBL[k];b.onclick=function(){ask(k)};q.appendChild(b)});
+var c=document.createElement("button");c.className="calm";c.textContent="😌 Tenangkan pelanggan";c.onclick=calm;q.appendChild(c);
+say("Pesakit baru masuk chat...","s");setTimeout(function(){say(cur.intro,"c")},400);
+clearInterval(timer);timer=setInterval(tick,1000);upd()}
+function upd(){$("pt").style.width=Math.max(pat,0)+"%"}
+function tick(){pat-=1.3;upd();if(pat<=0){end(0,cur.n+" dah blah sebab lama sangat tunggu!",true)}}
+function reply(t){busy=true;setTimeout(function(){say(t,"c");busy=false;asks++;if(asks===3&&!twd){twd=true;setTimeout(function(){say(cur.tw.msg,"c");need[cur.tw.f]=cur.tw.v;ans[cur.tw.f]=cur.tw.ans;say("⚠️ Pesakit tukar maklumat! Semak dan update temujanji.","s")},900)}},550)}
+function ask(k){if(busy)return;say(LBL[k].replace(/^\S+\s/,""),"p");pat-=6;upd();reply(ans[k])}
+function calm(){if(busy)return;say(cur.calm,"p");pat=Math.min(100,pat+22);upd();busy=true;setTimeout(function(){say("...ok lah.","c");busy=false},500)}
+function confirmBook(){var ok=0;var f={};["service","day","time","branch"].forEach(function(k){f[k]=$("f_"+k).value;if(f[k]===need[k])ok++});
+end(ok,null,false)}
+function end(ok,msg,gone){clearInterval(timer);$("ok").disabled=true;
+var pts=gone?0:ok*20+(ok===4?Math.round(pat/4):0);score+=pts;$("sc").textContent="⭐ "+score;
+var stars=gone?"💨":(ok===4?"⭐⭐⭐":ok>=3?"⭐⭐":ok>=2?"⭐":"💥");
+$("st").textContent=stars;
+$("ot").textContent=gone?"Pesakit lari!":ok===4?"TEMUJANJI BERJAYA!":ok>=2?"Hmm, ada yang salah...":"HURU-HARA!";
+$("om").textContent=(gone?msg:(ok===4?cur.good:cur.bad)+" ("+ok+"/4 betul)")+"  +"+pts+" mata";
+$("nx").textContent=i<C.length-1?"Pesakit seterusnya ➜":"Lihat keputusan 🏆";
+$("ov").classList.add("on")}
+function next(){$("ov").classList.remove("on");if(i<C.length-1){i++;load()}else{final()}}
+function final(){var r=score>=380?"👑 Receptionist Legenda!":score>=260?"😎 Receptionist Power!":score>=140?"🙂 Boleh tahan":"🤪 Kena training balik";
+$("st").textContent="🏆";$("ot").textContent=r;$("om").textContent="Jumlah mata: "+score+" / "+(C.length*100);$("nx").textContent="Main lagi 🔁";$("nx").onclick=function(){$("ov").classList.remove("on");$("nx").onclick=next;start()};$("ov").classList.add("on")}
+</script>
+</body>
+</html>
